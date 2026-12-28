@@ -1,4 +1,4 @@
-const CACHE_NAME = 'focusa-cache-v7';
+const CACHE_NAME = 'focusa-cache-v8';
 
 const PRECACHE_ASSETS = [
   './',
