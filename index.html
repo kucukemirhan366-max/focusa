@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#080c18">
+  <meta name="description" content="Focusa — Ders çalışma takibi, odak kronometresi ve mola yardımcısı">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Focusa">
+  <title>Focusa — Ders Çalışma &amp; Odak</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+
+  <link rel="stylesheet" href="./css/styles.css">
+  <link rel="stylesheet" href="./css/benson.css">
+  <link rel="stylesheet" href="./css/hourglass.css">
+
+  <script defer src="./js/storage.js"></script>
+  <script defer src="./js/audio.js"></script>
+  <script defer src="./js/planner.js"></script>
+  <script defer src="./js/benson.js"></script>
+  <script defer src="./js/hourglass.js"></script>
+  <script defer src="./js/break.js"></script>
+  <script defer src="./js/app.js"></script>
+</head>
+<body data-tab="home">
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-glow ambient-glow--tl"></div>
+    <div class="ambient-glow ambient-glow--br"></div>
+  </div>
+
+  <main class="app-shell">
+    <section id="view-home" class="view active" aria-label="Ana Sayfa">
+      <div id="planner-root"></div>
+    </section>
+
+    <section id="view-benson" class="view" aria-label="Benson">
+      <div id="benson-root"></div>
+    </section>
+
+    <section id="view-timer" class="view" aria-label="Kronometre">
+      <div id="hourglass-root"></div>
+    </section>
+
+    <section id="view-break" class="view" aria-label="Mola">
+      <div id="break-root"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Ana Menü">
+    <button type="button" class="nav-btn active" data-tab="home" aria-current="page">
+      <span class="nav-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5L12 3l9 7.5"></path>
+          <path d="M5.5 9.5V20a1 1 0 0 0 1 1h4v-5.5a1.5 1.5 0 0 1 3 0V21h4a1 1 0 0 0 1-1V9.5"></path>
+        </svg>
+      </span>
+      <span class="nav-label">Ana Sayfa</span>
+    </button>
+
+    <button type="button" class="nav-btn" data-tab="benson">
+      <span class="nav-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="5"></circle>
+          <circle cx="10.2" cy="7.3" r="0.8" fill="currentColor" stroke="none"></circle>
+          <circle cx="13.8" cy="7.3" r="0.8" fill="currentColor" stroke="none"></circle>
+          <path d="M10 9.6h4"></path>
+          <rect x="8.5" y="13" width="7" height="7" rx="1.6"></rect>
+          <path d="M10.5 16.5h3"></path>
+          <path d="M7 20.5h10"></path>
+        </svg>
+      </span>
+      <span class="nav-label">Benson</span>
+    </button>
+
+    <button type="button" class="nav-btn" data-tab="timer">
+      <span class="nav-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 3h12"></path>
+          <path d="M6 21h12"></path>
+          <path d="M7.5 3v4.2a4.5 4.5 0 0 0 1.8 3.6L12 12l2.7-1.2a4.5 4.5 0 0 0 1.8-3.6V3"></path>
+          <path d="M7.5 21v-4.2a4.5 4.5 0 0 1 1.8-3.6L12 12l2.7 1.2a4.5 4.5 0 0 1 1.8 3.6V21"></path>
+        </svg>
+      </span>
+      <span class="nav-label">Kronometre</span>
+    </button>
+
+    <button type="button" class="nav-btn" data-tab="break">
+      <span class="nav-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 11h11a0 0 0 0 1 0 0v3.5A5.5 5.5 0 0 1 9.5 20h0A5.5 5.5 0 0 1 4 14.5V11Z"></path>
+          <path d="M15 12h2a2.5 2.5 0 0 1 0 5h-2"></path>
+          <path d="M7.5 7.5c0-1.3 1-1.8 1-3"></path>
+          <path d="M11.5 7.5c0-1.3 1-1.8 1-3"></path>
+        </svg>
+      </span>
+      <span class="nav-label">Mola</span>
+    </button>
+  </nav>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Modal: Course Add / Edit -->
+  <div id="modal-course" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-course-title" aria-hidden="true">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <h2 id="modal-course-title" class="modal-title">Ders Ekle</h2>
+        <button type="button" class="modal-close" data-modal-close aria-label="Kapat">&times;</button>
+      </div>
+      <form id="form-course" class="modal-form">
+        <input type="hidden" id="course-id" value="">
+
+        <div class="form-group">
+          <label for="course-name" class="form-label">Ders Adı</label>
+          <input type="text" id="course-name" class="form-input" placeholder="Örn: Matematik — Türev" maxlength="60" required>
+        </div>
+
+        <div class="form-group">
+          <label for="course-note" class="form-label">Kısa Not <span class="muted">(İsteğe bağlı)</span></label>
+          <input type="text" id="course-note" class="form-input" placeholder="Örn: Test kitabı 3. bölüm" maxlength="120">
+        </div>
+
+        <div class="form-group">
+          <label for="course-target" class="form-label">Haftalık Hedef (dakika)</label>
+          <input type="number" id="course-target" class="form-input tabular" min="5" max="600" value="60" required>
+          <span class="form-hint">5 ile 600 dakika arasında bir hedef belirleyin.</span>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">Çalışma Günleri <span class="muted">(Seçilmezse her gün)</span></span>
+          <div class="day-checks" role="group" aria-label="Çalışma Günleri">
+            <label class="day-check">
+              <input type="checkbox" name="course-days" value="1">
+              <span>Pzt</span>
+            </label>
+            <label class="day-check">
+              <input type="checkbox" name="course-days" value="2">
+              <span>Sal</span>
+            </label>
+            <label class="day-check">
+              <input type="checkbox" name="course-days" value="3">
+              <span>Çar</span>
+            </label>
+            <label class="day-check">
+              <input type="checkbox" name="course-days" value="4">
+              <span>Per</span>
+            </label>
+            <label class="day-check">
+              <input type="checkbox" name="course-days" value="5">
+              <span>Cum</span>
+            </label>
+            <label class="day-check">
+              <input type="checkbox" name="course-days" value="6">
+              <span>Cmt</span>
+            </label>
+            <label class="day-check">
+              <input type="checkbox" name="course-days" value="7">
+              <span>Paz</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-delete-course" class="btn btn-danger btn-sm hidden">Dersi Sil</button>
+          <div class="modal-actions-right">
+            <button type="button" class="btn btn-ghost" data-modal-close>İptal</button>
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Daily Goal Edit -->
+  <div id="modal-goal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-goal-title" aria-hidden="true">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <h2 id="modal-goal-title" class="modal-title">Günlük Hedef</h2>
+        <button type="button" class="modal-close" data-modal-close aria-label="Kapat">&times;</button>
+      </div>
+      <form id="form-goal" class="modal-form">
+        <div class="goal-inputs-row">
+          <div class="form-group">
+            <label for="goal-hours" class="form-label">Saat</label>
+            <input type="number" id="goal-hours" class="form-input tabular" min="0" max="16" value="3">
+          </div>
+          <div class="form-group">
+            <label for="goal-minutes" class="form-label">Dakika</label>
+            <input type="number" id="goal-minutes" class="form-input tabular" min="0" max="59" value="0">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">Hızlı Seçim</span>
+          <div class="goal-chips">
+            <button type="button" class="chip goal-chip" data-minutes="60">60 dk</button>
+            <button type="button" class="chip goal-chip" data-minutes="120">120 dk</button>
+            <button type="button" class="chip goal-chip" data-minutes="180">180 dk</button>
+            <button type="button" class="chip goal-chip" data-minutes="240">240 dk</button>
+            <button type="button" class="chip goal-chip" data-minutes="300">300 dk</button>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <div class="modal-actions-right">
+            <button type="button" class="btn btn-ghost" data-modal-close>İptal</button>
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Student Name Edit -->
+  <div id="modal-name" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-name-title" aria-hidden="true">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <h2 id="modal-name-title" class="modal-title">Öğrenci Adı</h2>
+        <button type="button" class="modal-close" data-modal-close aria-label="Kapat">&times;</button>
+      </div>
+      <form id="form-name" class="modal-form">
+        <div class="form-group">
+          <label for="student-name-input" class="form-label">Görünecek İsim</label>
+          <input type="text" id="student-name-input" class="form-input" maxlength="40" placeholder="Mordecai &amp; Rigby" required>
+        </div>
+
+        <div class="modal-actions">
+          <div class="modal-actions-right">
+            <button type="button" class="btn btn-ghost" data-modal-close>İptal</button>
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
